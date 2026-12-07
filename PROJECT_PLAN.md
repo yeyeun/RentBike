@@ -46,10 +46,10 @@
 - [x] 빈 페이지라도 Vercel에 배포
 
 **2일차: DB와 수집 스크립트**
-- [ ] Supabase 프로젝트 생성, 테이블 설계
+- [x] Supabase 프로젝트 생성, 테이블 설계
   - `stations`: 대여소 정보
   - `snapshots`: 수집 시각, 대여소 ID, 남은 대수
-- [ ] 수집 스크립트 작성 (API 호출 → `snapshots` 저장, 수집 대상은 2~3개 구로 제한)
+- [x] 수집 스크립트 작성 (API 호출 → `snapshots` 저장, 수집 대상은 2~3개 구로 제한)
 
 **3일차: 자동 수집 시작**
 - [ ] GitHub Actions로 15분 간격 자동 수집 시작 (API 키와 DB 키는 GitHub Secrets에 저장)
