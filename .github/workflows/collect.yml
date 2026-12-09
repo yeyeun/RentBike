@@ -1,10 +1,9 @@
 name: collect
 
 on:
-  schedule:
-    # 15분 간격. 정각은 GitHub Actions가 붐벼 지연이 잦아서 7분 어긋나게 잡는다.
-    - cron: "7,22,37,52 * * * *"
-  workflow_dispatch: # Actions 탭에서 수동 실행
+  # 15분 간격 실행은 Supabase cron이 맡는다 (rent-bike/supabase/cron.sql).
+  # GitHub의 schedule 트리거는 회차를 대부분 건너뛰어서 쓰지 않는다.
+  workflow_dispatch: # Supabase cron 호출과 Actions 탭 수동 실행
 
 permissions:
   contents: read

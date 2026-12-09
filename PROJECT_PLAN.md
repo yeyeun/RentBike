@@ -52,8 +52,8 @@
 - [x] 수집 스크립트 작성 (API 호출 → `snapshots` 저장, 수집 대상은 2~3개 구로 제한)
 
 **3일차: 자동 수집 시작**
-- [ ] GitHub Actions로 15분 간격 자동 수집 시작 (API 키와 DB 키는 GitHub Secrets에 저장)
-- [ ] 데이터가 잘 쌓이는지 확인
+- [x] GitHub Actions로 15분 간격 자동 수집 시작 (API 키와 DB 키는 GitHub Secrets에 저장)
+- [x] 데이터가 잘 쌓이는지 확인
 
 **4일차: 지도**
 - [ ] 지도 라이브러리 선택과 세팅
