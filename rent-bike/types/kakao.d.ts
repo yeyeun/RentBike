@@ -10,9 +10,44 @@ declare namespace kakao.maps {
     constructor(container: HTMLElement, options: { center: LatLng; level?: number });
   }
 
+  class Size {
+    constructor(width: number, height: number);
+  }
+
+  class Point {
+    constructor(x: number, y: number);
+  }
+
+  class MarkerImage {
+    constructor(src: string, size: Size, options?: { offset?: Point });
+  }
+
   class Marker {
-    constructor(options: { map?: Map; position: LatLng; title?: string });
+    constructor(options: {
+      map?: Map;
+      position: LatLng;
+      title?: string;
+      image?: MarkerImage;
+      clickable?: boolean;
+    });
     setMap(map: Map | null): void;
+  }
+
+  class CustomOverlay {
+    constructor(options: {
+      map?: Map;
+      position: LatLng;
+      content: HTMLElement;
+      yAnchor?: number;
+      zIndex?: number;
+      clickable?: boolean;
+    });
+    setMap(map: Map | null): void;
+  }
+
+  namespace event {
+    function addListener(target: Map | Marker, type: "click", handler: () => void): void;
+    function removeListener(target: Map | Marker, type: "click", handler: () => void): void;
   }
 }
 
