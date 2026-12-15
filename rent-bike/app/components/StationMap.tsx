@@ -10,10 +10,12 @@ import {
 } from "@/lib/availability";
 import type { StationStatus } from "@/lib/stations";
 import StationPopup from "./StationPopup";
+import StationSearch from "./StationSearch";
 
 /** 첫 화면 중심: 수집 대상(동작·서초·강남) 가운데쯤인 고속터미널역 부근 */
 const INITIAL_CENTER = { lat: 37.5047, lng: 127.0049 };
 const INITIAL_LEVEL = 6; // 숫자가 작을수록 확대
+const FOCUS_LEVEL = 3; // 검색한 대여소를 보여줄 때의 확대 정도
 
 const APP_KEY = process.env.NEXT_PUBLIC_KAKAO_MAP_KEY;
 
@@ -96,6 +98,14 @@ export default function StationMap({ stations }: { stations: StationStatus[] }) 
     return () => overlay.setMap(null);
   }, [map, selected, popupElement]);
 
+  // 검색 결과를 고르면 그 대여소로 이동하고 팝업을 연다.
+  function focusStation(station: StationStatus) {
+    if (!map) return;
+    map.setLevel(FOCUS_LEVEL);
+    map.setCenter(new window.kakao.maps.LatLng(station.lat, station.lng));
+    setSelectedId(station.id);
+  }
+
   if (!APP_KEY) {
     return <Notice>환경변수 NEXT_PUBLIC_KAKAO_MAP_KEY 가 설정되지 않았습니다.</Notice>;
   }
@@ -108,6 +118,7 @@ export default function StationMap({ stations }: { stations: StationStatus[] }) 
         onError={() => setFailed(true)}
       />
       <div ref={containerRef} className="absolute inset-0" />
+      {map && <StationSearch stations={stations} onSelect={focusStation} />}
       <Legend />
       {selected &&
         popupElement &&
@@ -126,7 +137,7 @@ export default function StationMap({ stations }: { stations: StationStatus[] }) 
 
 function Legend() {
   return (
-    <ul className="absolute top-2 right-2 z-10 flex gap-3 rounded-md bg-white/90 px-3 py-1.5 text-xs text-neutral-900 shadow">
+    <ul className="absolute right-2 bottom-2 z-10 flex gap-3 rounded-md bg-white/90 px-3 py-1.5 text-xs text-neutral-900 shadow">
       {AVAILABILITY_LEVELS.map(({ label, color }) => (
         <li key={label} className="flex items-center gap-1">
           <span className="size-2.5 rounded-full" style={{ backgroundColor: color }} />

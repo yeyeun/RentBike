@@ -8,6 +8,8 @@ declare namespace kakao.maps {
 
   class Map {
     constructor(container: HTMLElement, options: { center: LatLng; level?: number });
+    setCenter(position: LatLng): void;
+    setLevel(level: number): void;
   }
 
   class Size {
